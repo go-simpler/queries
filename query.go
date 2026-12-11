@@ -9,6 +9,7 @@ import (
 	"reflect"
 	"sync"
 	"time"
+	"uuid"
 )
 
 // Queryer is an interface implemented by [sql.DB] and [sql.Tx].
@@ -175,6 +176,9 @@ func scannable(v reflect.Value) bool {
 		return true
 	}
 	if v.Type() == reflect.TypeFor[time.Time]() {
+		return true
+	}
+	if v.Type() == reflect.TypeFor[uuid.UUID]() {
 		return true
 	}
 	if v.Addr().Type().Implements(reflect.TypeFor[sql.Scanner]()) {

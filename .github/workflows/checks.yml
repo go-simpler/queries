@@ -11,7 +11,7 @@ jobs:
   test:
     strategy:
       matrix:
-        go: [ oldstable, stable ]
+        go: [ stable ]
     runs-on: ubuntu-latest
     steps:
       # https://github.com/actions/setup-go
