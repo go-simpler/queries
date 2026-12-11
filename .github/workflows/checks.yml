@@ -37,6 +37,6 @@ jobs:
           files: tests/coverage.out
 
   lint:
-    uses: go-simpler/.github/.github/workflows/lint.yml@main
+    uses: go-simpler/.github/.github/workflows/lint.yaml@main
   vuln:
-    uses: go-simpler/.github/.github/workflows/vuln.yml@main
+    uses: go-simpler/.github/.github/workflows/vuln.yaml@main
