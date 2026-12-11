@@ -52,6 +52,8 @@ type Interceptor struct {
 	// BeginTx is a callback for [sql.DB.BeginTx].
 	// The implementation must call beginner.BeginTx(ctx, opts) and return the result.
 	BeginTx func(ctx context.Context, opts driver.TxOptions, beginner driver.ConnBeginTx) (driver.Tx, error)
+
+	CheckNamedValue func(nv *driver.NamedValue, checker driver.NamedValueChecker) error
 }
 
 // Open implements [driver.Driver].
@@ -167,7 +169,11 @@ type wrappedConnNamedValueChecker struct{ wrappedConn }
 
 // CheckNamedValue implements [driver.NamedValueChecker].
 func (c wrappedConnNamedValueChecker) CheckNamedValue(nv *driver.NamedValue) error {
-	return c.Conn.(driver.NamedValueChecker).CheckNamedValue(nv)
+	checker := c.Conn.(driver.NamedValueChecker)
+	if c.interceptor.CheckNamedValue != nil {
+		return c.interceptor.CheckNamedValue(nv, checker)
+	}
+	return checker.CheckNamedValue(nv)
 }
 
 var _ driver.Connector = wrappedConnector{}

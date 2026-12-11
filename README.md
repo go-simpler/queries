@@ -15,7 +15,7 @@ Convenience helpers for working with SQL queries.
 
 ## 📦 Install
 
-Go 1.24+
+Go 1.27+
 
 ```shell
 go get go-simpler.org/queries
